@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>スポーツ栄養学 暗記カード</title>
+  <style>
+    /* ===== カラー・タイポグラフィ変数 ===== */
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --surface-back: #fcfdff;
+      --text: #0f172a;
+      --text-sub: #64748b;
+      --border: #e2e8f0;
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --hl-text: #dc2626;
+      --hl-bg: rgba(220, 38, 38, 0.08);
+      --sheet-mask: #e11d48;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warn: #ea580c;
+      --warn-soft: #fff7ed;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.06);
+      --q-size: 1.12rem;
+      --a-size: 1.02rem;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1e293b;
+      --surface-back: #162238;
+      --text: #f1f5f9;
+      --text-sub: #94a3b8;
+      --border: #263449;
+      --primary: #1e293b;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --hl-text: #f87171;
+      --hl-bg: rgba(248, 113, 113, 0.14);
+      --sheet-mask: #be123c;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --warn: #fb923c;
+      --warn-soft: rgba(251, 146, 60, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.5);
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    [data-font="lg"] {
+      --q-size: 1.26rem;
+      --a-size: 1.15rem;
+    }
+
+    [data-font="xl"] {
+      --q-size: 1.42rem;
+      --a-size: 1.28rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* ===== ヘッダー ===== */
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 14px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .app-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.15s;
+    }
+
+    .tool-btn:active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .tool-btn.sheet-on {
+      background: #e11d48;
+      border-color: #fda4af;
+      color: #ffffff;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .progress-stats strong {
+      color: #ffffff;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #38bdf8;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* ===== メイン領域 ===== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 10px 14px 136px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== タブ（カード / 一覧） ===== */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ===== フィルターパネル ===== */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-select {
+      flex: 1;
+      min-width: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--surface-alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 8px center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 24px 7px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .shuffle-btn {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-sub);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .shuffle-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ===== カードビュー上部コントロール ===== */
+    .deck-subbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      min-height: 28px;
+    }
+
+    .undo-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .undo-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .review-banner {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid rgba(234, 88, 12, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .review-banner.show {
+      display: inline-flex;
+    }
+
+    .deck-hint {
+      font-size: 0.73rem;
+      color: var(--text-sub);
+    }
+
+    /* ===== カード＆Tinder風スワイプ ===== */
+    #cardView {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .scene {
+      width: 100%;
+      perspective: 1200px;
+      flex: 1;
+      min-height: 320px;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      touch-action: pan-y;
+    }
+
+    .card-wrapper {
+      width: 100%;
+      min-height: 320px;
+      position: relative;
+      will-change: transform, opacity;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .card-wrapper.dragging {
+      transition: none;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      position: relative;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .card-face-back {
+      transform: rotateY(180deg);
+      background: var(--surface-back);
+      border-color: var(--accent);
+    }
+
+    /* スワイプスタンプ */
+    .swipe-stamp {
+      position: absolute;
+      top: 22px;
+      z-index: 10;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+      opacity: 0;
+      border: 3px solid;
+      transform: scale(0.9);
+      transition: opacity 0.08s linear;
+    }
+
+    .stamp-learned {
+      left: 18px;
+      color: var(--success);
+      border-color: var(--success);
+      background: var(--success-soft);
+      transform: rotate(-12deg);
+    }
+
+    .stamp-still {
+      right: 18px;
+      color: var(--warn);
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      transform: rotate(12deg);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .card-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .card-no {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .badge-top {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge-mid {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .badge-low {
+      background: var(--surface-alt);
+      color: var(--text-sub);
+    }
+
+    .badge-past {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .theme-tag {
+      font-size: 0.7rem;
+      color: var(--text-sub);
+      background: var(--surface-alt);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .side-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .question-text {
+      font-size: var(--q-size);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .answer-text {
+      font-size: var(--a-size);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* 重要語句ハイライト＆赤シート */
+    .hl {
+      color: var(--hl-text);
+      font-weight: 700;
+      background: var(--hl-bg);
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: all 0.15s;
+    }
+
+    body.red-sheet-active .hl {
+      background: var(--sheet-mask);
+      color: transparent;
+      user-select: none;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+
+    body.red-sheet-active .hl.revealed {
+      background: var(--hl-bg);
+      color: var(--hl-text);
+    }
+
+    .card-footer-hint {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      flex-shrink: 0;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: none;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .status-pill.learned {
+      display: inline-block;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .status-pill.still {
+      display: inline-block;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    /* ===== セット完了画面 ===== */
+    .complete-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-top: 6px;
+    }
+
+    .complete-panel.show {
+      display: block;
+    }
+
+    .complete-emoji {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    .complete-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .complete-stats {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .complete-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .btn-primary-lg {
+      background: var(--warn);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary-lg {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ===== 空状態 ===== */
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 36px 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    /* ===== 下部固定アクションバー（親指操作最適化） ===== */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      z-index: 25;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .dock-inner {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr 1fr;
+      gap: 8px;
+    }
+
+    .dock-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .dock-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dock-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .dock-still {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1.5px solid rgba(234, 88, 12, 0.35);
+    }
+
+    .dock-flip {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .dock-learned {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    /* PCショートカットガイド（768px以上のみ表示） */
+    .shortcut-bar {
+      display: none;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+    }
+
+    .shortcut-bar kbd {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--text);
+      margin-right: 3px;
+    }
+
+    @media (min-width: 768px) {
+      .shortcut-bar {
+        display: flex;
+      }
+      main {
+        padding-bottom: 158px;
+      }
+    }
+
+    /* ===== 一覧・検索モード ===== */
+    #listView {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .list-count {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      padding: 0 4px;
+    }
+
+    .list-item {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .list-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .list-q {
+      font-size: calc(var(--q-size) * 0.86);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .list-a {
+      font-size: calc(var(--a-size) * 0.9);
+      color: var(--text);
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+      display: none;
+      margin-top: 10px;
+      line-height: 1.7;
+    }
+
+    .list-item.open .list-a {
+      display: block;
+    }
+
+    .list-source {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    /* ===== リセット確認モーダル ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-cancel {
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="app-title">📘 スポーツ栄養学 暗記カード</div>
+        <div class="header-tools">
+          <button class="tool-btn" id="redSheetBtn" type="button" title="赤シート切替 (R)">🟥 赤シート</button>
+          <button class="tool-btn" id="fontBtn" type="button" title="文字サイズ切替">Aa 標準</button>
+          <button class="tool-btn" id="themeBtn" type="button" title="ライト/ダーク切替">🌙</button>
+          <button class="tool-btn" id="openResetModal" type="button" title="学習記録をリセット">リセット</button>
+        </div>
+      </div>
+      <div class="progress-stats">
+        <span>現在: <strong id="statPosition">1 / 105</strong></span>
+        <span>習得: <strong id="statLearned">0 / 105</strong></span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- メイン -->
+  <main>
+    <!-- モード切替タブ -->
+    <div class="mode-tabs" role="tablist">
+      <button class="tab-btn active" id="modeCardBtn" type="button" role="tab">🃏 カード学習</button>
+      <button class="tab-btn" id="modeListBtn" type="button" role="tab">📋 一覧・検索</button>
+    </div>
+
+    <!-- フィルターパネル -->
+    <section class="filter-panel" aria-label="絞り込み設定">
+      <div class="filter-row">
+        <select id="themeFilter" class="filter-select" aria-label="テーマ別">
+          <option value="all">すべてのテーマ (105枚)</option>
+          <option value="1">1. エネルギー代謝・身体組成</option>
+          <option value="2">2. 糖質・グリコーゲン・血糖値</option>
+          <option value="3">3. 食欲・RED-S・減量</option>
+          <option value="4">4. 脂質・脂肪酸・高脂肪食</option>
+          <option value="5">5. たんぱく質・アレルギー</option>
+          <option value="6">6. スポーツ貧血・鉄・ビタミン</option>
+          <option value="7">7. 睡眠・概日リズム</option>
+          <option value="8">8. 性差・月経・ライフステージ</option>
+          <option value="9">9. 過去問頻出（スライド外）</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <select id="priorityFilter" class="filter-select" aria-label="重要度・条件別">
+          <option value="all">条件：すべて</option>
+          <option value="top">【最重要】のみ</option>
+          <option value="mid_up">【重要】以上</option>
+          <option value="past">過去問出題のみ</option>
+          <option value="unlearned">未習得のみ</option>
+        </select>
+        <select id="setFilter" class="filter-select" aria-label="10枚セット切替" style="flex: 0.72;">
+          <option value="all">全枚数</option>
+        </select>
+        <button id="shuffleBtn" class="shuffle-btn" type="button">🔀</button>
+      </div>
+    </section>
+
+    <!-- カード学習モード -->
+    <section id="cardView">
+      <div class="deck-subbar">
+        <button class="undo-btn" id="undoBtn" type="button" disabled>↩ 1つ戻る</button>
+        <span class="review-banner" id="reviewBanner">🔥 「まだ…」周回中</span>
+        <span class="deck-hint" id="deckHint">タップでめくる・左右スワイプ</span>
+      </div>
+
+      <div class="scene" id="cardScene">
+        <div class="card-wrapper" id="cardWrapper">
+          <div class="swipe-stamp stamp-learned" id="stampLearned">覚えた！</div>
+          <div class="swipe-stamp stamp-still" id="stampStill">まだ…</div>
+
+          <div class="card" id="flashcard">
+            <!-- 表面 -->
+            <div class="card-face card-face-front">
+              <div class="card-meta">
+                <div class="card-meta-left">
+                  <span class="card-no" id="frontNo">No.1</span>
+                  <span class="badge badge-top" id="frontBadge">最重要</span>
+                  <span class="badge badge-past" id="frontPast" style="display:none;">過去問</span>
+                  <span class="theme-tag" id="frontTheme">1. エネルギー代謝</span>
+                </div>
+                <span class="side-label">問題</span>
+              </div>
+              <div class="card-body">
+                <div class="question-text" id="frontQuestion"></div>
+              </div>
+              <div class="card-footer-hint">
+                <span>タップして答えを確認</span>
+                <span class="status-pill" id="frontStatus"></span>
+              </div>
+            </div>
+
+            <!-- 裏面 -->
+            <div class="card-face card-face-back">
+              <div class="card-meta">
+                <div class="card-meta-left">
+                  <span class="card-no" id="backNo">No.1</span>
+                  <span class="badge badge-top" id="backBadge">最重要</span>
+                  <span class="badge badge-past" id="backPast" style="display:none;">過去問</span>
+                  <span class="theme-tag" id="backTheme">1. エネルギー代謝</span>
+                </div>
+                <span class="side-label">答え</span>
+              </div>
+              <div class="card-body">
+                <div class="answer-text" id="backAnswer"></div>
+              </div>
+              <div class="card-footer-hint">
+                <span id="backSource"></span>
+                <span class="status-pill" id="backStatus"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 完了画面（「まだ…」自動周回） -->
+      <div class="complete-panel" id="completePanel">
+        <div class="complete-emoji" id="completeEmoji">🎉</div>
+        <div class="complete-title" id="completeTitle">このセットを完了しました！</div>
+        <div class="complete-stats" id="completeStats"></div>
+        <div class="complete-actions">
+          <button class="btn-primary-lg" id="retryStillBtn" type="button" style="display:none;"></button>
+          <button class="btn-secondary-lg" id="nextSetBtn" type="button" style="display:none;">次の10枚セットへ進む →</button>
+          <button class="btn-secondary-lg" id="restartDeckBtn" type="button">このデッキをもう1周する</button>
+        </div>
+      </div>
+
+      <!-- 該当なし -->
+      <div class="empty-state" id="emptyState">
+        <p style="margin-bottom:14px;">条件に一致するカードがありません。</p>
+        <button class="btn-secondary-lg" id="clearFilterBtn" type="button">フィルターを解除</button>
+      </div>
+    </section>
+
+    <!-- 一覧・検索モード -->
+    <section id="listView">
+      <input type="search" id="searchInput" class="search-box" placeholder="キーワード検索（例：フェリチン、FDEIA、DIT、過去問）">
+      <div class="list-count" id="listCount">105件表示（タップで答えを開閉）</div>
+      <div id="listContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </section>
+  </main>
+
+  <!-- 下部固定アクションバー（カードモード時） -->
+  <div class="bottom-dock" id="bottomDock">
+    <div class="dock-inner">
+      <div class="action-grid">
+        <button class="dock-btn dock-still" id="btnStill" type="button">← まだ…</button>
+        <button class="dock-btn dock-flip" id="btnFlip" type="button">めくる</button>
+        <button class="dock-btn dock-learned" id="btnLearned" type="button">覚えた！ →</button>
+      </div>
+      <div class="shortcut-bar" aria-label="キーボードショートカット">
+        <span><kbd>Space</kbd>/<kbd>Enter</kbd>めくる</span>
+        <span><kbd>→</kbd>/<kbd>D</kbd>覚えた</span>
+        <span><kbd>←</kbd>/<kbd>A</kbd>まだ</span>
+        <span><kbd>Z</kbd>/<kbd>BS</kbd>1つ戻る</span>
+        <span><kbd>R</kbd>赤シート</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- リセット確認モーダル -->
+  <div class="modal-overlay" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">学習記録をリセットしますか？</div>
+      <div class="modal-desc">「覚えた！」「まだ…」の記録がすべて未学習に戻ります。</div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelResetBtn" type="button">キャンセル</button>
+        <button class="btn-danger" id="confirmResetBtn" type="button">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== テーマ定義 ===== */
+    const THEME_NAMES = {
+      1: "1. エネルギー代謝",
+      2: "2. 糖質・血糖値",
+      3: "3. 食欲・RED-S・減量",
+      4: "4. 脂質・脂肪酸",
+      5: "5. たんぱく質・アレルギー",
+      6: "6. スポーツ貧血・鉄",
+      7: "7. 睡眠・概日リズム",
+      8: "8. 性差・ライフステージ",
+      9: "9. 過去問頻出"
+    };
+
+    /* ===== 全105枚カードデータ（重要語句は <span class="hl"> でラップ） ===== */
+    const RAW_CARDS = [
+      // テーマ1：エネルギー代謝・身体組成
+      { id: 1, theme: 1, priority: "top", q: "正のエネルギーバランスと負のエネルギーバランスの定義と体重変化は？", a: "摂取＞消費が**正のエネルギーバランス**（体重増加）、摂取＜消費が**負のエネルギーバランス**（体重減少）。", src: "過去問(2024)・第1回" },
+      { id: 2, theme: 1, priority: "top", q: "1日の総エネルギー消費量を構成する3つの要素は？", a: "**基礎代謝**、**食事誘発性体熱産生（DIT）**、**身体活動**の3つ。", src: "第1回" },
+      { id: 3, theme: 1, priority: "top", q: "3日間で＋1,500kcalなどの短期過食で体重が増加する主な原因は？", a: "体脂肪量の増加ではなく、除脂肪量に含まれる**体水分量の増加**がほとんどを占める。", src: "過去問(2024)・第1回" },
+      { id: 4, theme: 1, priority: "top", q: "アスリートでエネルギーバランスがマイナスなのに体重が増えている場合、体内で何が起きているか？", a: "**体脂肪量が減少し、除脂肪量が増加**している。体重だけでなく身体組成の評価が重要。", src: "第1回" },
+      { id: 5, theme: 1, priority: "top", q: "摂取エネルギーを減らし続けても、体重が減り続けない理由は？", a: "体重減少に伴い**体格縮小や代謝適応**でエネルギー消費量も減り、新たな均衡点に達するため。", src: "第1回" },
+      { id: 6, theme: 1, priority: "mid", q: "1 calの定義と、国際単位ジュール（J）への換算式は？", a: "1 calは水1gの水温を1℃上げる熱量（1 kcalは水1L）。換算式は **1 cal = 4.184 J**。", src: "第1回" },
+      { id: 7, theme: 1, priority: "mid", q: "直接熱量法と間接熱量法の違いは？", a: "直接熱量法は放熱そのものを測る（現在ほぼ不使用）。**間接熱量法**は呼気の**O2摂取量とCO2排出量**から算出する。", src: "第1回" },
+      { id: 8, theme: 1, priority: "mid", q: "基礎代謝の測定条件（5つ）は？", a: "①**早朝空腹時**、②**12時間以上の絶食**、③**快適な室温（20〜25℃）**、④**覚醒状態**、⑤筋緊張最小限のリラックス状態。", src: "第1回" },
+      { id: 9, theme: 1, priority: "mid", q: "基礎代謝推定式の「JISS式」と「田口式（女性アスリート）」の計算式は？", a: "JISS式＝**28.5 × 除脂肪量**、田口式＝**27.5 × 除脂肪量 + 5**。", src: "第1回" },
+      { id: 10, theme: 1, priority: "mid", q: "身体活動によるエネルギー消費の内訳（EEE・NEAT・EPOC）とは？", a: "**EEE**＝運動、**NEAT**＝運動以外の生活活動、**EPOC**＝運動後の代謝亢進（運動後余剰酸素摂取量）。", src: "第1回" },
+      { id: 11, theme: 1, priority: "mid", q: "EPOC（運動後余剰酸素摂取量）が生じる主な要因は？", a: "**クレアチンリン酸の再充填**、**グリコーゲンの再合成**、体温上昇、カテコールアミン・甲状腺ホルモンの増加。", src: "第1回" },
+      { id: 12, theme: 1, priority: "mid", q: "DIT（食事誘発性体熱産生）の総消費量に対する割合と、三大栄養素別の割合は？", a: "総消費量の**約10%**。栄養素別では**たんぱく質20〜30%**、**糖質5〜10%**、**脂質約5%**。", src: "第1回" },
+      { id: 13, theme: 1, priority: "mid", q: "臓器ごとのエネルギー消費で、1kgあたり最も高い臓器と、臓器全体で最も高い臓器は？", a: "1kgあたりは**心臓・腎臓**（各440 kcal/kg/日）、臓器全体では重量の大きい**骨格筋**（364 kcal/日）。", src: "第1回" },
+      { id: 14, theme: 1, priority: "low", q: "身体組成の全身測定法にはどのような方法があるか？", a: "**密度法**（水中体重秤量法・空気置換法）、**安定同位体希釈法**、**二重エネルギーX線吸収法（DXA）**、**生体電気インピーダンス法**。", src: "第1回" },
+
+      // テーマ2：糖質・グリコーゲン・血糖値・AGEs
+      { id: 15, theme: 2, priority: "top", q: "一般人向け食事摂取基準のPFC比率と、アスリートに推奨される炭水化物の摂取比率は？", a: "一般人は**P 15%：F 25%：C 60%**。アスリートは全エネルギーの**55〜60%**程度を炭水化物から摂ることが推奨される。", src: "過去問(2013・2017)・第2回" },
+      { id: 16, theme: 2, priority: "top", q: "スポーツ栄養において炭水化物の摂取が重要視される理由は？", a: "ブドウ糖は**脳の最重要エネルギー源**かつ運動のエネルギー源であり、欠乏すると身体機能が低下するため。", src: "過去問(2013)・第2回" },
+      { id: 17, theme: 2, priority: "top", q: "肝グリコーゲンと筋グリコーゲンの「貯蔵量」と「役割」の違いは？", a: "**肝グリコーゲン**：**約100g**（濃度2〜8%）、**血糖値の維持・脳のエネルギー源**。<br>**筋グリコーゲン**：**約200g**（濃度0.5〜1%）、**筋肉収縮（運動）のエネルギー源**。", src: "第2回" },
+      { id: 18, theme: 2, priority: "top", q: "グリコーゲンローディングとは何か？また高糖質食の1日摂取目安量は？", a: "**超回復**の概念を活用し、試合前に筋グリコーゲンを最大限に蓄える食事法。高糖質食の目安は**体重1kgあたり8〜12g/日**。", src: "過去問(2016)・第2回" },
+      { id: 19, theme: 2, priority: "top", q: "「古典的」と「最新型」のグリコーゲンローディングの違いは？", a: "**古典的**は試合6〜4日前に低糖質食（&lt;2g/kg）＋高強度運動を行い**内臓負担・疲労蓄積が大きい**。**最新型**は試合2日前〜当日に高糖質食を摂り負担が少ない。", src: "第2回" },
+      { id: 20, theme: 2, priority: "mid", q: "たんぱく質ローディングが一般的でない3つの理由は？", a: "①**体内に多く貯蔵できない**、②過剰摂取で**たんぱく質異化が亢進**する、③窒素を肝臓で尿素に変える過程で**ATPを消費**し利用効率が悪い。", src: "第2回" },
+      { id: 21, theme: 2, priority: "mid", q: "でんぷんがグルコースに分解されるまでの消化酵素と流れは？", a: "でんぷん→（唾液・膵液の**アミラーゼ**）→**マルトース**→（腸液の**マルターゼ**）→**グルコース**。", src: "第2回" },
+      { id: 22, theme: 2, priority: "mid", q: "長時間運動中（マラソン等）に米国スポーツ医学会が推奨する炭水化物摂取量は？", a: "**1時間あたり30〜60g**。セビージャマラソンの研究ではサブスリーランナーほど摂取量が多い。", src: "第2回" },
+      { id: 23, theme: 2, priority: "mid", q: "血糖値を下げるホルモンと、上げる（グリコーゲン分解を促す）ホルモンは？", a: "下げる：膵臓の**インスリン**のみ。<br>上げる：**グルカゴン、成長ホルモン、甲状腺ホルモン、カテコールアミン**。", src: "第2回" },
+      { id: 24, theme: 2, priority: "mid", q: "インスリンの血糖降下以外の3つの働き（生活習慣病リスクとなる作用）は？", a: "①**体脂肪燃焼抑制（＝体脂肪合成促進）**、②**動脈硬化促進**、③**血圧上昇**。", src: "第2回" },
+      { id: 25, theme: 2, priority: "mid", q: "AGEs（最終糖化産物）とは何か？", a: "過剰な糖とたんぱく質が結合して変性（**糖化**）することで産生される**老化物質**。", src: "第2回" },
+      { id: 26, theme: 2, priority: "mid", q: "食後高血糖やAGEsの増加がアスリートにとって不利益な理由は？", a: "インスリン抵抗性や食後中性脂肪上昇（食前の1.7倍）を招き、AGEsにより**筋肉・腱・靭帯が脆くなりスポーツ障害（アキレス腱断裂等）**の一因となるため。", src: "第2回" },
+      { id: 27, theme: 2, priority: "mid", q: "「茶色い炭水化物」と「白い炭水化物」の違いは？", a: "玄米などの天然の炭水化物（茶色い）から**胚芽・果皮を取り除き精製したもの**が白い炭水化物（白米、小麦粉、果汁ジュース等）。", src: "第2回" },
+      { id: 28, theme: 2, priority: "low", q: "タピオカの原料と、板こんにゃくと比べた栄養面の注意点は？", a: "原料は**キャッサバでんぷん**（白い炭水化物）。100gあたり**糖質85.3g**（板こんにゃくは0.1g）の超高糖質食品。", src: "第2回" },
+
+      // テーマ3：食欲調整・エネルギー不足（RED-S / LEA）・減量
+      { id: 29, theme: 3, priority: "top", q: "RED-S（スポーツにおける相対的エネルギー不足）とは何か？対象者は？", a: "長期的・重度の**LEA**により引き起こされる生理的・心理的機能障害の症候群。女性だけでなく**男女双方のアスリート**に起こる。", src: "過去問(2022・2024)・第3回・第8回" },
+      { id: 30, theme: 3, priority: "top", q: "利用可能エネルギー（EA）の算出式と、健康な人の目安値は？", a: "**EA = (総エネルギー摂取量 − 運動消費エネルギー) ÷ 除脂肪量 (kg)**。目安は**約45 kcal/kg 除脂肪量/日**（個人差あり）。", src: "第3回・第8回" },
+      { id: 31, theme: 3, priority: "top", q: "LEA（Low Energy Availability）が骨密度に与える影響は？", a: "他の栄養素が十分でも、**エネルギー摂取不足だけで骨密度は低下する（または増えない）**。", src: "過去問(2022・2024)" },
+      { id: 32, theme: 3, priority: "top", q: "「加算型モデル」と「制限型（節約型）総エネルギー消費量モデル」の違いは？", a: "**加算型**は活動増に伴い総消費量も増加。**制限型**は長期の低エネルギー・高活動下で**安静時代謝等を節約**し、総消費量が頭打ちになる。", src: "過去問(2024)・第3回・第8回" },
+      { id: 33, theme: 3, priority: "top", q: "減量時、たんぱく質摂取量が「多ければ多いほど」除脂肪量の減少を抑えられるか？", a: "**誤り**。RDA（0.8g/kg）の2倍は有効だが、**3倍（2.4g/kg）にしてもそれ以上効果は高まらなかった**。", src: "過去問(2024)・第3回" },
+      { id: 34, theme: 3, priority: "mid", q: "高たんぱく質（1.5g/kg）での短期間減量では、身体組成はどう変化したか？", a: "**体水分量と除脂肪量を維持**したまま、体重と**体脂肪量のみが減少**した。", src: "第3回" },
+      { id: 35, theme: 3, priority: "mid", q: "食欲を高める唯一のホルモンと、食欲を抑える代表的なホルモンは？", a: "高める：胃から分泌される**グレリン**。<br>抑える：腸から分泌される**GLP-1、PYY**。", src: "第3回" },
+      { id: 36, theme: 3, priority: "mid", q: "超加工食と未加工食で栄養条件を揃えて摂取させた場合、どのような差が出るか？", a: "**超加工食**の方が自然とエネルギー摂取量が増え、体重・体脂肪が増加する。", src: "第3回" },
+      { id: 37, theme: 3, priority: "mid", q: "20km走などの運動直後に食欲やエネルギー摂取量はどう変化するか？", a: "**グレリンと空腹感が一時的に低下**し、食事摂取量が**約200kcal（13%）減少**する。", src: "第3回" },
+      { id: 38, theme: 3, priority: "mid", q: "減量薬チルゼパチド（TZP）が体重を減少させる主な仕組みは？", a: "GIP・GLP-1の働きをまねて**食欲・摂取量を減らす**ことで痩せる（代謝を上げる効果はない）。", src: "第3回" },
+      { id: 39, theme: 3, priority: "low", q: "経済発展に伴う現代の肥満増加は、エネルギー消費量の低下だけで説明できるか？", a: "説明しきれない。消費量低下の寄与は約1割にとどまり、**超加工食品（UPF）**の摂取割合と正の関連がある。", src: "第3回" },
+
+      // テーマ4：脂質・脂肪酸・高脂肪食戦略
+      { id: 40, theme: 4, priority: "top", q: "脂質の1gあたりのエネルギー量と、主な6つの働きは？", a: "**1g＝9 kcal**。①**細胞膜**、②**脳・神経系**、③**体温維持・クッション**、④**皮脂膜**（肌・髪）、⑤**血球膜・ホルモン**、⑥エネルギー源。", src: "第4回・第6回" },
+      { id: 41, theme: 4, priority: "top", q: "胃内滞在時間が短く消化吸収が速い食品の特徴と、試合前日の食事への応用は？", a: "**脂質が少なく糖質比率が高い食品**ほど短い。試合前日・当日はとんかつ等の**揚げ物を避ける**。", src: "過去問(2013・2016)・第4回" },
+      { id: 42, theme: 4, priority: "top", q: "飽和脂肪酸と不飽和脂肪酸の常温での状態と健康への影響の違いは？", a: "**飽和脂肪酸**は常温で**固体**（肉・バター）で過剰摂取により動脈硬化・心疾患リスク増。**不飽和脂肪酸**は常温で**液体**で生活習慣病を予防。", src: "第4回" },
+      { id: 43, theme: 4, priority: "top", q: "牛脂・ラード・バターなどの飽和脂肪酸が血管の病気につながりやすい物理的理由は？", a: "**融点が35〜42℃と高く**、体温（体内）でも固形に近い状態になりやすいため。", src: "第4回" },
+      { id: 44, theme: 4, priority: "mid", q: "不飽和脂肪酸の「オメガ3」「オメガ6」「オメガ9」の代表例と特徴は？", a: "**オメガ3**：**EPA・DHA**（青魚）、脳発達・持久力向上。<br>**オメガ6**：**リノール酸**（サラダ油）、過剰注意。<br>**オメガ9**：**オレイン酸**（オリーブ油）、悪玉コレステロール減少。", src: "第4回" },
+      { id: 45, theme: 4, priority: "mid", q: "糖質と脂質の体内貯蔵エネルギー量の違いは？", a: "筋グリコーゲンは**約800kcal**（全身の糖で1,600〜2,000kcal）で枯渇しやすいが、体脂肪（60kg・10%）は**約54,000kcal**と持続しやすい。", src: "第4回" },
+      { id: 46, theme: 4, priority: "mid", q: "ファットアダプト食事法（ファット・アダプテーション）とは何か？", a: "糖質を適量に抑えて食後高血糖を防ぎ、良質なたんぱく質・脂質を摂ることで**脂質をエネルギー源に使いやすい体質**にする方法。", src: "第4回" },
+      { id: 47, theme: 4, priority: "mid", q: "長距離ランナーへの12週間のオメガ3脂肪酸（EPA・DHA）補給の効果は？", a: "**VO2peak**と**ランニングエコノミー**が有意に向上した。", src: "第4回・第6回" },
+      { id: 48, theme: 4, priority: "mid", q: "遠心性運動前の4週間のEPA/DHA補給にはどのような効果が確認されたか？", a: "運動直後の**肘関節可動域の低下が少なく、回復が速かった**。", src: "第4回" },
+      { id: 49, theme: 4, priority: "mid", q: "5日間の高脂肪食＋1日の高炭水化物食の組み合わせで期待される効果は？", a: "運動中の**脂質酸化量を高く維持**し、**グリコーゲンの温存効果**が得られる。", src: "第4回" },
+      { id: 50, theme: 4, priority: "mid", q: "飽和脂肪酸の多い高脂肪食や、就寝4時間前の高炭水化物食が睡眠に与える悪影響は？", a: "どちらも**睡眠前半の深睡眠を減少**させる。飽和脂肪酸過多は深部体温の位相後退や食後インスリン増加も招く。", src: "第4回" },
+      { id: 51, theme: 4, priority: "low", q: "中鎖脂肪酸（MCT）と構造脂質（STG）とは何か？", a: "**MCT**は長鎖脂肪酸の約半分の鎖長で吸収過程が異なる油。**STG**はエステル交換で同じグリセリンに**EPAとMCT**を結合させた油で、持久力（TTE・AT）を延長した。", src: "第4回" },
+
+      // テーマ5：たんぱく質・アミノ酸・食物アレルギー
+      { id: 52, theme: 5, priority: "top", q: "スポーツ選手の1日のたんぱく質必要量の目安と、プロテインの基本的な利用法は？", a: "1日**体重1kgあたり約2g**程度（基本的には超えない）。普段の食事からでは**足りない分をプロテインで補う**。", src: "過去問(2013・第6回小テスト)・第5回" },
+      { id: 53, theme: 5, priority: "top", q: "レジスタンストレーニング後1回のたんぱく質摂取量の目安と必要なロイシン量は？", a: "一般に**20〜30g**（全身運動後は40gの知見あり）、適正は**20〜48g**。**ロイシン1.7〜3.5g**を含むことが必要。", src: "第5回" },
+      { id: 54, theme: 5, priority: "top", q: "たんぱく質を構成するアミノ酸の数と、不可欠（必須）アミノ酸の数は？", a: "構成アミノ酸は**20種類**、そのうち体内で合成できない不可欠（必須）アミノ酸は**9種類**。", src: "第5回" },
+      { id: 55, theme: 5, priority: "top", q: "アミノ酸スコアと「第一制限アミノ酸」とは何か？", a: "必須アミノ酸9種の基準達成度を示す指標が**アミノ酸スコア**。不足がある場合、最も割合が低い必須アミノ酸（**第一制限アミノ酸**）の水準に制限される。", src: "第5回" },
+      { id: 56, theme: 5, priority: "top", q: "「たんぱく質の補足効果」とは何か？", a: "アミノ酸スコアの低い食品に不足アミノ酸が多い食品を1回の食事で組み合わせ、**全体の栄養価を高める効果**（例：ご飯［リジン不足］＋大豆製品）。", src: "第5回" },
+      { id: 57, theme: 5, priority: "top", q: "ホエイ・カゼイン・ソイプロテインの特徴の違いは？", a: "**ホエイ**：**吸収が速く**BCAA豊富で**筋合成率が高い**。<br>**カゼイン**：**吸収が遅く**、**分解抑制効果が高い**。<br>**ソイ**：大豆由来で**脂肪燃焼効果**があり減量に適する。", src: "第5回" },
+      { id: 58, theme: 5, priority: "top", q: "たんぱく質を過剰摂取すると体内でどうなるか？また腎臓への影響は？", a: "余剰分は**体脂肪として蓄積**される。腎機能低下時は尿毒症リスクがあるが、健康なアスリートへの**2.8g/kg・7日間摂取では腎障害は観察されていない**。", src: "過去問(2024)・第5回" },
+      { id: 59, theme: 5, priority: "top", q: "食物アレルギーの表示義務がある特定原材料7品目と三大原因食品は？", a: "特定原材料7品目：**卵、乳、小麦、そば、落花生、えび、かに**。<br>三大原因食品：**鶏卵、牛乳、小麦**。", src: "過去問(第6回小テスト)・第5回" },
+      { id: 60, theme: 5, priority: "top", q: "食物依存性運動誘発アナフィラキシー（FDEIA）とは何か？原因食物1・2位は？", a: "特定の食物摂取後（多くは**2時間以内**、最大4時間）の運動で誘発されるアナフィラキシー（**軽い運動でも起こる**）。1位：**小麦（62%）**、2位：**甲殻類（28%）**。", src: "過去問(第6回小テスト)・第5回" },
+      { id: 61, theme: 5, priority: "top", q: "FDEIAの再発防止策と、重い症状が出た際の緊急対応は？", a: "防止：運動前に原因食物を摂らない、摂取後は**最低2〜4時間**運動を避ける。緊急時：重い症状が1つでもあれば直ちに**エピペン**を**太ももの前外側**に打ち119番通報。", src: "第5回" },
+      { id: 62, theme: 5, priority: "mid", q: "アミノ酸プールとは何か？", a: "たんぱく質合成の原料となる遊離アミノ酸が血中（約5%）や筋肉内（3〜5g/kg）に蓄えられている貯蔵庫。**容量は一定**でそれ以上は蓄えられない。", src: "第5回" },
+      { id: 63, theme: 5, priority: "mid", q: "カゼインとグルテンのアミノ酸価と、ラット飼育実験の結果は？", a: "カゼイン（動物性）は**100**、グルテン（小麦）は**30〜40**（第一制限アミノ酸＝**リジン**）。グルテン群は成長が劣るが、リジン添加で大きく改善する。", src: "第5回" },
+      { id: 64, theme: 5, priority: "mid", q: "食物アレルギー発症のメカニズムは？", a: "アレルゲン侵入→**IgE抗体**産生（**感作**）→再侵入でIgE抗体が**マスト細胞**に結合・活性化→**ヒスタミン**等の化学物質が放出され発症。", src: "第5回" },
+      { id: 65, theme: 5, priority: "low", q: "総たんぱく質に占める動物性たんぱく質の理想割合と、グルテンが含まれる穀物は？", a: "動物性脂肪過多を防ぐため**40〜45%**が理想。グルテンは**小麦・大麦・ライ麦**に含まれる。", src: "第5回" },
+
+      // テーマ6：スポーツ貧血・鉄・ビタミン・亜鉛
+      { id: 66, theme: 6, priority: "top", q: "持久力に大きく影響するミネラルと、赤血球中で酸素を運搬するたんぱく質は？", a: "ミネラル：**鉄**。酸素運搬たんぱく質：**ヘモグロビン**（鉄を含むヘム＋たんぱく質のグロビン）。", src: "過去問(2022・2024)・第6回" },
+      { id: 67, theme: 6, priority: "top", q: "スポーツ貧血の3つの分類は？", a: "**鉄欠乏性貧血**、**溶血性貧血**、**希釈性貧血**の3つ。", src: "第6回" },
+      { id: 68, theme: 6, priority: "top", q: "スポーツ選手に最多の鉄欠乏性貧血の原因と、関与するホルモンは？", a: "鉄摂取不足、発汗による鉄損失増大に加え、高強度運動等で肝臓から分泌が増える**ヘプシジン**ホルモンが**鉄の腸管吸収を抑制**するため。", src: "第6回" },
+      { id: 69, theme: 6, priority: "top", q: "溶血性貧血の原因と物理的な予防対策は？", a: "原因：**足底への物理的刺激**、酸化ストレス、浸透圧変化、体温上昇（運動に伴う乳酸増加も関連）。対策：**シューズ底を厚くする**、走路を芝や土にする。", src: "過去問(2022・2024)・第6回" },
+      { id: 70, theme: 6, priority: "top", q: "希釈性貧血とは何か？", a: "心肺機能強化や筋量増加に伴う**血漿量増加**による**見かけ上の貧血**。絶対量は低下しておらず**貧血症状は伴わない**。", src: "第6回" },
+      { id: 71, theme: 6, priority: "top", q: "「血清鉄」と「フェリチン」の違いと、潜在性鉄欠乏性貧血とは？", a: "**血清鉄**は短期的な供給状態、**フェリチン**は細胞内の**貯蔵鉄**で長期的な鉄状態を示し不足で真っ先に減少。正常と鉄欠乏性貧血の間が**潜在性鉄欠乏性貧血**。", src: "過去問(2022・2024)・第6回" },
+      { id: 72, theme: 6, priority: "top", q: "「ヘム鉄」と「非ヘム鉄」の由来・吸収率の違いは？", a: "**ヘム鉄（Fe2+）**：**動物性由来**で吸収率が**高い（10〜30%、平均25%）**。<br>**非ヘム鉄（Fe3+）**：**植物性由来**で**低い（5%以下、2〜20%）**。", src: "過去問(2022・2024)・第6回" },
+      { id: 73, theme: 6, priority: "top", q: "非ヘム鉄の吸収を促進する因子と抑制する因子は？", a: "促進：**ビタミンC**、クエン酸、動物性たんぱく質。<br>抑制：**タンニン（お茶）**、フィチン酸（穀類・豆類）、大豆たんぱく質、食物繊維。", src: "過去問(2022・2024)・第6回" },
+      { id: 74, theme: 6, priority: "top", q: "スポーツ選手の鉄の推奨摂取量（目安）と、女性の基準が男性より多い理由は？", a: "選手は一般成人の約70%増で**成人男子13mg/日、成人女子18mg/日**。女性が多い理由は**毎月の月経**による鉄損失。", src: "過去問(2022)・第6回" },
+      { id: 75, theme: 6, priority: "top", q: "鉄欠乏性貧血の鉄剤処方による治療期間と注意点は？", a: "通常**8〜12週間**計画的に行う。**体感が改善しても自己中断してはいけない**（経口は胃腸不良、静脈注射は鉄過剰に注意）。", src: "過去問(2022・2024)・第6回" },
+      { id: 76, theme: 6, priority: "top", q: "夏バテ予防や糖質からのエネルギー産生に必須で、豚肉に多く含まれるビタミンは？", a: "**ビタミンB1**（ビタミンB群）。水溶性で発汗でも失われるため、運動量が多い選手は多く摂る。", src: "過去問(第7回小テスト)・第6回" },
+      { id: 77, theme: 6, priority: "mid", q: "貧血予防に脂質とたんぱく質が必須である理由は？", a: "**赤血球の膜が脂質（リン脂質二重層）とたんぱく質**で作られているため。", src: "第6回" },
+      { id: 78, theme: 6, priority: "mid", q: "亜鉛不足が貧血を悪化させる仕組みは？", a: "亜鉛不足で**赤血球膜が脆くなり**、毛細血管を通過する際に変形できずに壊れやすくなるため。", src: "第6回" },
+      { id: 79, theme: 6, priority: "mid", q: "経口鉄補給（OIS）のメタアナリシスから得られた重要な結論は？", a: "**初期フェリチン値が低い（12μg/L以下）**選手で6〜8週間（16〜100mg/日）の補給により血清フェリチンが有意に増加。ルーティンな補給は推奨されず個別評価が重要。", src: "第6回" },
+      { id: 80, theme: 6, priority: "low", q: "エビデンスのピラミッドで最も信頼度（エビデンスレベル）が高い研究手法は？", a: "**複数のRCT（ランダム化比較試験）メタアナリシス**。", src: "第6回" },
+
+      // テーマ7：睡眠・概日リズムとパフォーマンス・代謝
+      { id: 81, theme: 7, priority: "mid", q: "睡眠を定義する4つの特徴と、ヒトの推奨睡眠時間は？", a: "4特徴：**可逆的、不動、鈍い、リバウンド**。推奨時間：**成人7〜9時間、青年8〜10時間**。", src: "第7回" },
+      { id: 82, theme: 7, priority: "mid", q: "慢性的な睡眠不足が注意力に与える影響（徹夜との比較）は？", a: "**4時間睡眠×7日**、または**6時間睡眠×12日**で**一晩の徹夜と同等の注意力低下**が起こる（飲酒運転と同等以上の危険）。", src: "第7回" },
+      { id: 83, theme: 7, priority: "mid", q: "睡眠不足が生活習慣病（高血圧・糖尿病）のリスクを高める仕組みは？", a: "**自律神経活動の変化**により、血圧上昇や血糖調節機能の低下（インスリン抵抗性増大・レプチン低下）が生じるため。", src: "第7回" },
+      { id: 84, theme: 7, priority: "mid", q: "短眠者（ショートスリーパー）は努力やトレーニングでなれるか？", a: "**なれない**。人口の数%に存在し、**ADRB1遺伝子**などの遺伝的要因による。", src: "第7回" },
+      { id: 85, theme: 7, priority: "mid", q: "日本の大学生アスリートにおける睡眠障害の割合は？", a: "**46.5%**（約半数）に睡眠障害がみられる。", src: "第7回" },
+      { id: 86, theme: 7, priority: "mid", q: "睡眠を調節する2つの仕組み（2プロセスモデル）は？", a: "朝からの活動で眠気が高まる**睡眠恒常性（Process S）**と、約24時間周期で生理機能を調節する**概日リズム（Process C）**。", src: "第7回" },
+      { id: 87, theme: 7, priority: "mid", q: "睡眠中の内分泌（ホルモン）とエネルギー消費量の特徴は？", a: "睡眠前半に**成長ホルモン**が分泌され、早朝に向けて**コルチゾール**が上昇。睡眠中のエネルギー消費量（**SMR**）は24時間で最も低値。", src: "第7回" },
+      { id: 88, theme: 7, priority: "mid", q: "睡眠延長が競技パフォーマンスやエネルギー摂取量に与える影響は？", a: "10時間目標の延長で反応速度・スプリント・シュート成功率が向上。平均1.2時間の延長で**1日平均270 kcalの摂取減少**。", src: "第7回" },
+      { id: 89, theme: 7, priority: "mid", q: "短期的な睡眠不足で特に低下しやすい運動項目と、睡眠制限がRMRに与える影響は？", a: "**高強度間欠的運動**や**スキル・技術**が大きく低下。自由摂食下の睡眠制限により**安静時代謝（RMR）が低下**する。", src: "第7回" },
+      { id: 90, theme: 7, priority: "low", q: "睡眠の標準検査法と、腕時計型・リング型デバイスの評価方法の違いは？", a: "標準検査は脳波・眼電図・筋電図を測る**睡眠ポリグラフ（PSG）**。腕時計型・リング型は加速度・脈波など**脳波とは異なるメソッド**で推定。", src: "第7回" },
+
+      // テーマ8：性差・月経・ライフステージ
+      { id: 91, theme: 8, priority: "top", q: "「セックス（sex）」と「ジェンダー（gender）」の違いは？", a: "**セックス**は生殖機能の違いを有する**生物学的な性差**（生涯変更なし）。**ジェンダー**はそれに付加された**社会的・文化的な性差**。", src: "第8回" },
+      { id: 92, theme: 8, priority: "top", q: "思春期以降に競技パフォーマンスの性差が拡大するホルモン要因と競技特性は？", a: "男性の**テストステロン**上昇（筋量・骨格発達・ヘモグロビン上昇）と一致。**筋力依存型競技**で性差が大きく、技術依存型競技ではほぼない。", src: "第8回" },
+      { id: 93, theme: 8, priority: "top", q: "成人期の「総エネルギー消費量」と「基礎代謝」の性差を説明する要因の違いは？", a: "総エネルギー消費量の性差は主に**身体組成の違い**で説明できるが、基礎代謝の性差には**身体組成以外の要因**も関与する。", src: "第8回" },
+      { id: 94, theme: 8, priority: "top", q: "ランナーの月経の有無・走行距離とエネルギー消費量の関係は？", a: "**月経の有無で総エネルギー消費量の配分自体は変わらない**が、走行距離が増えるほど**安静時代謝・睡眠時代謝・生活活動エネルギーが低下**する。", src: "第8回" },
+      { id: 95, theme: 8, priority: "mid", q: "月経周期に伴う体重変動の特徴は？", a: "**排卵後から月経前（黄体期）**にかけて体重が**1〜2kg増えやすく**、月経終了後に落ちやすい。", src: "第3回" },
+      { id: 96, theme: 8, priority: "mid", q: "生涯における体格調整済みエネルギー代謝率の推移は？", a: "**0〜1歳が最も高く**、1〜20歳で年3%減少、**20〜60歳は40年間安定**し、60歳以降は年1%ずつ減少する。", src: "第8回" },
+      { id: 97, theme: 8, priority: "mid", q: "妊娠中の平均体重増加量（内訳）と、非妊娠時BMI別の適正体重増加目安は？", a: "平均**12.5kg**（水分7.8kg・脂肪3.8kg・たんぱく質0.925kg）。BMI18.5未満：**12〜15kg**、18.5〜25未満：**10〜13kg**、25〜30未満：**7〜10kg**。", src: "第8回" },
+      { id: 98, theme: 8, priority: "mid", q: "日本人の食事摂取基準（2025年版）における妊娠期・授乳期のエネルギー付加量は？", a: "妊娠初期 **＋50**、中期 **＋250**、後期 **＋450**、授乳期 **＋350 kcal/日**。", src: "第8回" },
+
+      // テーマ9：過去問頻出の重要知識（スライド外補足）
+      { id: 99, theme: 9, priority: "top", q: "脱水状態を知るために運動前後でチェックすべき指標と、パフォーマンス低下・生命の危険が生じる脱水率は？", a: "指標：**体重**（および尿の色）。体重の**2%脱水**でパフォーマンス低下、**10%脱水**で生命の危険。", src: "過去問(2013)" },
+      { id: 100, theme: 9, priority: "top", q: "一般的な食生活におけるナトリウム摂取の現状と、発汗時のナトリウム補給の注意点は？", a: "日本人は普段の食生活で**過剰摂取**が問題。多量の発汗時は水分とともに補給が必要だが、普段の食事からの取りすぎに注意する。", src: "過去問(2013・第8回小テスト)" },
+      { id: 101, theme: 9, priority: "top", q: "試合前日・当日朝に「食物繊維の多い食品」や「生たまごかけご飯」を避ける理由は？", a: "食物繊維過多は他の栄養素の吸収妨害や便秘・腹部の張りの原因。生ものは**食中毒**やお腹を壊すリスクがあるため。", src: "過去問(2013)" },
+      { id: 102, theme: 9, priority: "top", q: "保健機能食品の3つの分類と、サプリメント・エルゴジェニックエイドの区分は？", a: "保健機能食品：**特定保健用食品、栄養機能食品、機能性表示食品**。サプリメントやエルゴジェニックエイドは医薬品ではなく**食品**（一般食品）。", src: "過去問(第7回小テスト・2016・2022・2024)" },
+      { id: 103, theme: 9, priority: "top", q: "サプリメント利用時に過剰摂取の害を防ぐため参考にする食事摂取基準の値は？", a: "**耐容上限量**。すべての栄養素に定まっているわけではなく、定まっていなくても過剰摂取の害は起こり得る。", src: "過去問(2016・2022・2024)" },
+      { id: 104, theme: 9, priority: "top", q: "日常のコンディショニングのための食事で毎回揃えるべき5つの料理区分は？", a: "**主食、主菜、副菜、果物、牛乳・乳製品**。", src: "過去問(2024)" },
+      { id: 105, theme: 9, priority: "top", q: "骨量に影響する3要因と、骨吸収を亢進させるホルモン、日本人で最も不足しやすいミネラルは？", a: "3要因：**運動、日光浴、栄養**。骨吸収亢進ホルモン：**副甲状腺ホルモン**。最も不足しやすいミネラル：**カルシウム**（特に20〜29歳が深刻）。", src: "過去問(第8回小テスト・2022・2024)" }
+    ];
+
+    // **...** を <span class="hl">...</span> に変換し、pastExam フラグを自動付与
+    const CARDS = RAW_CARDS.map(c => ({
+      ...c,
+      aHtml: c.a.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>'),
+      pastExam: c.src.includes("過去問")
+    }));
+
+    /* ===== 永続化・状態管理 ===== */
+    const STORAGE_KEYS = {
+      learned: "sn_cards_learned_v2",
+      still: "sn_cards_still_v2",
+      theme: "sn_cards_theme_v2",
+      font: "sn_cards_font_v2",
+      redSheet: "sn_cards_redsheet_v2"
+    };
+
+    let learnedSet = new Set();
+    let stillSet = new Set();
+
+    let baseFiltered = [];   // フィルター適用後の全カード
+    let activeDeck = [];     // 現在のセット（または「まだ…」周回デッキ）
+    let currentIndex = 0;
+    let sessionStillIds = []; // 現周回で「まだ…」にしたID
+    let historyStack = [];    // Undo用スタック
+    let isReviewLoop = false; // 「まだ…」自動周回中か
+    let isShuffle = false;
+    let currentMode = "card"; // "card" | "list"
+    let isAnimating = false;
+
+    const FONT_SIZES = ["md", "lg", "xl"];
+    const FONT_LABELS = { md: "Aa 標準", lg: "Aa 大", xl: "Aa 特大" };
+    let currentFont = "md";
+    let currentTheme = "light";
+    let isRedSheet = false;
+
+    function loadSettingsAndProgress() {
+      try {
+        const l = JSON.parse(localStorage.getItem(STORAGE_KEYS.learned) || "[]");
+        if (Array.isArray(l)) learnedSet = new Set(l);
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.still) || "[]");
+        if (Array.isArray(s)) stillSet = new Set(s);
+
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+        if (savedTheme === "dark" || savedTheme === "light") currentTheme = savedTheme;
+
+        const savedFont = localStorage.getItem(STORAGE_KEYS.font);
+        if (FONT_SIZES.includes(savedFont)) currentFont = savedFont;
+
+        isRedSheet = localStorage.getItem(STORAGE_KEYS.redSheet) === "1";
+      } catch (e) {
+        // localStorage無効環境でも継続
+      }
+      applyAppearance();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.learned, JSON.stringify([...learnedSet]));
+        localStorage.setItem(STORAGE_KEYS.still, JSON.stringify([...stillSet]));
+      } catch (e) {}
+    }
+
+    function saveAppearance() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
+        localStorage.setItem(STORAGE_KEYS.font, currentFont);
+        localStorage.setItem(STORAGE_KEYS.redSheet, isRedSheet ? "1" : "0");
+      } catch (e) {}
+    }
+
+    /* ===== DOM取得 ===== */
+    const redSheetBtn = document.getElementById("redSheetBtn");
+    const fontBtn = document.getElementById("fontBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const openResetModal = document.getElementById("openResetModal");
+
+    const statPosition = document.getElementById("statPosition");
+    const statLearned = document.getElementById("statLearned");
+    const progressBar = document.getElementById("progressBar");
+
+    const modeCardBtn = document.getElementById("modeCardBtn");
+    const modeListBtn = document.getElementById("modeListBtn");
+
+    const themeFilter = document.getElementById("themeFilter");
+    const priorityFilter = document.getElementById("priorityFilter");
+    const setFilter = document.getElementById("setFilter");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+
+    const cardView = document.getElementById("cardView");
+    const listView = document.getElementById("listView");
+    const bottomDock = document.getElementById("bottomDock");
+
+    const undoBtn = document.getElementById("undoBtn");
+    const reviewBanner = document.getElementById("reviewBanner");
+    const deckHint = document.getElementById("deckHint");
+
+    const cardScene = document.getElementById("cardScene");
+    const cardWrapper = document.getElementById("cardWrapper");
+    const flashcard = document.getElementById("flashcard");
+    const stampLearned = document.getElementById("stampLearned");
+    const stampStill = document.getElementById("stampStill");
+
+    const frontNo = document.getElementById("frontNo");
+    const frontBadge = document.getElementById("frontBadge");
+    const frontPast = document.getElementById("frontPast");
+    const frontTheme = document.getElementById("frontTheme");
+    const frontQuestion = document.getElementById("frontQuestion");
+    const frontStatus = document.getElementById("frontStatus");
+
+    const backNo = document.getElementById("backNo");
+    const backBadge = document.getElementById("backBadge");
+    const backPast = document.getElementById("backPast");
+    const backTheme = document.getElementById("backTheme");
+    const backAnswer = document.getElementById("backAnswer");
+    const backSource = document.getElementById("backSource");
+    const backStatus = document.getElementById("backStatus");
+
+    const completePanel = document.getElementById("completePanel");
+    const completeEmoji = document.getElementById("completeEmoji");
+    const completeTitle = document.getElementById("completeTitle");
+    const completeStats = document.getElementById("completeStats");
+    const retryStillBtn = document.getElementById("retryStillBtn");
+    const nextSetBtn = document.getElementById("nextSetBtn");
+    const restartDeckBtn = document.getElementById("restartDeckBtn");
+
+    const emptyState = document.getElementById("emptyState");
+    const clearFilterBtn = document.getElementById("clearFilterBtn");
+
+    const btnStill = document.getElementById("btnStill");
+    const btnFlip = document.getElementById("btnFlip");
+    const btnLearned = document.getElementById("btnLearned");
+
+    const searchInput = document.getElementById("searchInput");
+    const listCount = document.getElementById("listCount");
+    const listContainer = document.getElementById("listContainer");
+
+    const resetModal = document.getElementById("resetModal");
+    const cancelResetBtn = document.getElementById("cancelResetBtn");
+    const confirmResetBtn = document.getElementById("confirmResetBtn");
+
+    /* ===== 外観適用 ===== */
+    function applyAppearance() {
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      document.documentElement.setAttribute("data-font", currentFont);
+      document.body.classList.toggle("red-sheet-active", isRedSheet);
+
+      themeBtn.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+      fontBtn.textContent = FONT_LABELS[currentFont];
+      redSheetBtn.classList.toggle("sheet-on", isRedSheet);
+    }
+
+    /* ===== ヘルパー ===== */
+    function getBadgeInfo(priority) {
+      if (priority === "top") return { text: "最重要", cls: "badge badge-top" };
+      if (priority === "mid") return { text: "重要", cls: "badge badge-mid" };
+      return { text: "補足", cls: "badge badge-low" };
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* ===== フィルター＆10枚セット構築 ===== */
+    function rebuildSetOptions() {
+      const prevVal = setFilter.value;
+      setFilter.innerHTML = `<option value="all">全枚数 (${baseFiltered.length}枚)</option>`;
+      const totalSets = Math.ceil(baseFiltered.length / 10);
+      if (totalSets > 1) {
+        for (let i = 0; i < totalSets; i++) {
+          const start = i * 10 + 1;
+          const end = Math.min((i + 1) * 10, baseFiltered.length);
+          const opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = `セット${i + 1} (${start}〜${end})`;
+          setFilter.appendChild(opt);
+        }
+      }
+      // 以前の選択が有効なら維持
+      if ([...setFilter.options].some(o => o.value === prevVal)) {
+        setFilter.value = prevVal;
+      } else {
+        setFilter.value = "all";
+      }
+    }
+
+    function applyFilters(keepSet = false) {
+      const themeVal = themeFilter.value;
+      const condVal = priorityFilter.value;
+
+      baseFiltered = CARDS.filter(c => {
+        if (themeVal !== "all" && String(c.theme) !== themeVal) return false;
+        if (condVal === "top" && c.priority !== "top") return false;
+        if (condVal === "mid_up" && c.priority === "low") return false;
+        if (condVal === "past" && !c.pastExam) return false;
+        if (condVal === "unlearned" && learnedSet.has(c.id)) return false;
+        return true;
+      });
+
+      if (!keepSet) {
+        setFilter.value = "all";
+      }
+      rebuildSetOptions();
+      buildActiveDeck();
+    }
+
+    function buildActiveDeck() {
+      isReviewLoop = false;
+      sessionStillIds = [];
+      historyStack = [];
+      currentIndex = 0;
+
+      const setVal = setFilter.value;
+      let slice = [...baseFiltered];
+      if (setVal !== "all") {
+        const idx = Number(setVal);
+        slice = baseFiltered.slice(idx * 10, idx * 10 + 10);
+      }
+
+      activeDeck = isShuffle ? shuffleArray(slice) : slice;
+      render();
+    }
+
+    /* ===== 描画 ===== */
+    function updateHeaderStats() {
+      const total = CARDS.length;
+      const learnedCount = learnedSet.size;
+      statLearned.textContent = `${learnedCount} / ${total}`;
+      progressBar.style.width = `${Math.round((learnedCount / total) * 100)}%`;
+
+      if (activeDeck.length === 0) {
+        statPosition.textContent = "0 / 0";
+      } else if (currentIndex >= activeDeck.length) {
+        statPosition.textContent = `完了 (${activeDeck.length} / ${activeDeck.length})`;
+      } else {
+        statPosition.textContent = `${currentIndex + 1} / ${activeDeck.length}`;
+      }
+    }
+
+    function setCardStatusPill(el, cardId) {
+      el.className = "status-pill";
+      if (learnedSet.has(cardId)) {
+        el.textContent = "✓ 覚えた";
+        el.classList.add("learned");
+      } else if (stillSet.has(cardId)) {
+        el.textContent = "まだ…";
+        el.classList.add("still");
+      } else {
+        el.textContent = "";
+      }
+    }
+
+    function renderCardView() {
+      undoBtn.disabled = historyStack.length === 0;
+      reviewBanner.classList.toggle("show", isReviewLoop);
+      deckHint.style.display = isReviewLoop ? "none" : "inline";
+
+      // 0件のとき
+      if (activeDeck.length === 0) {
+        cardScene.style.display = "none";
+        completePanel.classList.remove("show");
+        emptyState.classList.add("show");
+        setDockDisabled(true);
+        return;
+      }
+
+      emptyState.classList.remove("show");
+
+      // セット完了のとき
+      if (currentIndex >= activeDeck.length) {
+        cardScene.style.display = "none";
+        completePanel.classList.add("show");
+        setDockDisabled(true);
+
+        const stillCount = sessionStillIds.length;
+        const learnedInSession = activeDeck.length - stillCount;
+
+        if (stillCount === 0) {
+          completeEmoji.textContent = "🎉";
+          completeTitle.textContent = isReviewLoop ? "「まだ…」をすべて克服しました！" : "全問クリア！";
+          completeStats.textContent = `${activeDeck.length}枚すべて「覚えた！」にしました。`;
+          retryStillBtn.style.display = "none";
+        } else {
+          completeEmoji.textContent = "🔥";
+          completeTitle.textContent = "1周完了！あと少しです";
+          completeStats.textContent = `覚えた：${learnedInSession}枚 ／ まだ…：${stillCount}枚`;
+          retryStillBtn.textContent = `「まだ…」の ${stillCount} 枚だけもう1周する`;
+          retryStillBtn.style.display = "block";
+        }
+
+        // 次の10枚セットがあるか確認
+        const setVal = setFilter.value;
+        if (setVal !== "all" && Number(setVal) + 1 < Math.ceil(baseFiltered.length / 10)) {
+          nextSetBtn.style.display = "block";
+        } else {
+          nextSetBtn.style.display = "none";
+        }
+        return;
+      }
+
+      // 通常カード表示
+      cardScene.style.display = "flex";
+      completePanel.classList.remove("show");
+      setDockDisabled(false);
+
+      // 位置・回転・フリップをリセット
+      cardWrapper.classList.remove("dragging");
+      cardWrapper.style.transform = "";
+      cardWrapper.style.opacity = "1";
+      stampLearned.style.opacity = "0";
+      stampStill.style.opacity = "0";
+      flashcard.classList.remove("is-flipped");
+
+      const card = activeDeck[currentIndex];
+      const badge = getBadgeInfo(card.priority);
+
+      frontNo.textContent = `No.${card.id}`;
+      frontBadge.textContent = badge.text;
+      frontBadge.className = badge.cls;
+      frontPast.style.display = card.pastExam ? "inline-block" : "none";
+      frontTheme.textContent = THEME_NAMES[card.theme];
+      frontQuestion.textContent = card.q;
+      setCardStatusPill(frontStatus, card.id);
+
+      backNo.textContent = `No.${card.id}`;
+      backBadge.textContent = badge.text;
+      backBadge.className = badge.cls;
+      backPast.style.display = card.pastExam ? "inline-block" : "none";
+      backTheme.textContent = THEME_NAMES[card.theme];
+      backAnswer.innerHTML = card.aHtml;
+      backSource.textContent = `出典: ${card.src}`;
+      setCardStatusPill(backStatus, card.id);
+    }
+
+    function setDockDisabled(disabled) {
+      btnStill.disabled = disabled;
+      btnFlip.disabled = disabled;
+      btnLearned.disabled = disabled;
+    }
+
+    function renderListView() {
+      const kw = searchInput.value.trim().toLowerCase();
+      const items = baseFiltered.filter(c => {
+        if (!kw) return true;
+        const text = (c.q + " " + c.a + " " + c.src + " " + THEME_NAMES[c.theme]).toLowerCase();
+        return text.includes(kw);
+      });
+
+      listCount.textContent = `${items.length}件表示（タップで答えを開閉）`;
+      listContainer.innerHTML = "";
+
+      if (items.length === 0) {
+        listContainer.innerHTML = `<div class="empty-state show"><p>該当するカードがありません。</p></div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      items.forEach(card => {
+        const badge = getBadgeInfo(card.priority);
+        const isL = learnedSet.has(card.id);
+        const isS = stillSet.has(card.id);
+        const statusHtml = isL
+          ? `<span class="status-pill learned">✓ 覚えた</span>`
+          : isS
+            ? `<span class="status-pill still">まだ…</span>`
+            : "";
+
+        const el = document.createElement("div");
+        el.className = "list-item";
+        el.innerHTML = `
+          <div class="list-item-header">
+            <div class="card-meta-left">
+              <span class="card-no">No.${card.id}</span>
+              <span class="${badge.cls}">${badge.text}</span>
+              ${card.pastExam ? `<span class="badge badge-past">過去問</span>` : ""}
+              <span class="theme-tag">${THEME_NAMES[card.theme]}</span>
+            </div>
+            ${statusHtml}
+          </div>
+          <div class="list-q">${card.q}</div>
+          <div class="list-a">
+            <div>${card.aHtml}</div>
+            <div class="list-source">出典: ${card.src}</div>
+          </div>
+        `;
+        el.addEventListener("click", (e) => {
+          // 赤シートON時に .hl をタップした場合はマスク解除のみ行う
+          if (isRedSheet && e.target.classList.contains("hl")) {
+            e.stopPropagation();
+            e.target.classList.toggle("revealed");
+            return;
+          }
+          el.classList.toggle("open");
+        });
+        frag.appendChild(el);
+      });
+
+      listContainer.appendChild(frag);
+    }
+
+    function render() {
+      updateHeaderStats();
+      if (currentMode === "card") {
+        cardView.style.display = "flex";
+        listView.style.display = "none";
+        bottomDock.style.display = "block";
+        renderCardView();
+      } else {
+        cardView.style.display = "none";
+        listView.style.display = "flex";
+        bottomDock.style.display = "none";
+        renderListView();
+      }
+    }
+
+    /* ===== カード仕分け・アニメーション ===== */
+    function gradeCard(result, viaSwipe = false) {
+      if (isAnimating || currentIndex >= activeDeck.length || activeDeck.length === 0) return;
+      isAnimating = true;
+
+      const card = activeDeck[currentIndex];
+      // Undo用に直前状態を記録
+      historyStack.push({
+        index: currentIndex,
+        cardId: card.id,
+        prevLearned: learnedSet.has(card.id),
+        prevStill: stillSet.has(card.id),
+        prevSessionStillLen: sessionStillIds.length
+      });
+
+      if (result === "learned") {
+        learnedSet.add(card.id);
+        stillSet.delete(card.id);
+      } else {
+        stillSet.add(card.id);
+        learnedSet.delete(card.id);
+        sessionStillIds.push(card.id);
+      }
+      saveProgress();
+
+      // 画面外へ飛ばすアニメーション
+      const dir = result === "learned" ? 1 : -1;
+      if (!viaSwipe) {
+        if (result === "learned") stampLearned.style.opacity = "1";
+        else stampStill.style.opacity = "1";
+      }
+      cardWrapper.classList.remove("dragging");
+      cardWrapper.style.transform = `translateX(${dir * 420}px) rotate(${dir * 18}deg)`;
+      cardWrapper.style.opacity = "0";
+
+      setTimeout(() => {
+        currentIndex++;
+        isAnimating = false;
+        render();
+      }, 210);
+    }
+
+    function undoLast() {
+      if (isAnimating || historyStack.length === 0) return;
+      const last = historyStack.pop();
+      if (last.prevLearned) learnedSet.add(last.cardId);
+      else learnedSet.delete(last.cardId);
+
+      if (last.prevStill) stillSet.add(last.cardId);
+      else stillSet.delete(last.cardId);
+
+      sessionStillIds.length = last.prevSessionStillLen;
+      currentIndex = last.index;
+      saveProgress();
+      render();
+    }
+
+    /* ===== Tinder風ドラッグ＆タップ処理 ===== */
+    let startX = 0;
+    let startY = 0;
+    let currentDx = 0;
+    let isPointerDown = false;
+    let isHorizontalDrag = false;
+    let didDrag = false;
+
+    function onDragStart(x, y) {
+      if (isAnimating || currentIndex >= activeDeck.length) return;
+      isPointerDown = true;
+      isHorizontalDrag = false;
+      didDrag = false;
+      startX = x;
+      startY = y;
+      currentDx = 0;
+    }
+
+    function onDragMove(x, y) {
+      if (!isPointerDown) return;
+      const dx = x - startX;
+      const dy = y - startY;
+
+      if (!isHorizontalDrag) {
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          isHorizontalDrag = true;
+          didDrag = true;
+          cardWrapper.classList.add("dragging");
+        } else if (Math.abs(dy) > 16) {
+          // 縦スクロールを優先
+          isPointerDown = false;
+          return;
+        }
+      }
+
+      if (isHorizontalDrag) {
+        currentDx = dx;
+        const rot = dx * 0.055;
+        cardWrapper.style.transform = `translateX(${dx}px) rotate(${rot}deg)`;
+
+        const ratio = Math.min(Math.abs(dx) / 90, 1);
+        if (dx > 0) {
+          stampLearned.style.opacity = String(ratio);
+          stampStill.style.opacity = "0";
+        } else {
+          stampStill.style.opacity = String(ratio);
+          stampLearned.style.opacity = "0";
+        }
+      }
+    }
+
+    function onDragEnd() {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+
+      if (isHorizontalDrag) {
+        if (currentDx > 80) {
+          gradeCard("learned", true);
+        } else if (currentDx < -80) {
+          gradeCard("still", true);
+        } else {
+          // 中央に戻す
+          cardWrapper.classList.remove("dragging");
+          cardWrapper.style.transform = "";
+          stampLearned.style.opacity = "0";
+          stampStill.style.opacity = "0";
+        }
+      }
+    }
+
+    // タッチイベント
+    cardScene.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    cardScene.addEventListener("touchmove", (e) => {
+      if (!isPointerDown || e.touches.length !== 1) return;
+      onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    cardScene.addEventListener("touchend", onDragEnd);
+    cardScene.addEventListener("touchcancel", onDragEnd);
+
+    // マウスドラッグ（PCでもTinder風操作可能）
+    cardScene.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      onDragStart(e.clientX, e.clientY);
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!isPointerDown) return;
+      onDragMove(e.clientX, e.clientY);
+    });
+    window.addEventListener("mouseup", onDragEnd);
+
+    // カードタップ（フリップ & 赤シート個別解除）
+    flashcard.addEventListener("click", (e) => {
+      if (didDrag) {
+        didDrag = false;
+        return;
+      }
+      if (isRedSheet && e.target.classList.contains("hl")) {
+        e.stopPropagation();
+        e.target.classList.toggle("revealed");
+        return;
+      }
+      flashcard.classList.toggle("is-flipped");
+    });
+
+    /* ===== ボタン・UIイベント ===== */
+    btnFlip.addEventListener("click", () => {
+      if (currentIndex < activeDeck.length) {
+        flashcard.classList.toggle("is-flipped");
+      }
+    });
+    btnLearned.addEventListener("click", () => gradeCard("learned"));
+    btnStill.addEventListener("click", () => gradeCard("still"));
+    undoBtn.addEventListener("click", undoLast);
+
+    // 完了画面ボタン
+    retryStillBtn.addEventListener("click", () => {
+      const stillCards = sessionStillIds
+        .map(id => CARDS.find(c => c.id === id))
+        .filter(Boolean);
+      activeDeck = isShuffle ? shuffleArray(stillCards) : stillCards;
+      isReviewLoop = true;
+      sessionStillIds = [];
+      historyStack = [];
+      currentIndex = 0;
+      render();
+    });
+
+    nextSetBtn.addEventListener("click", () => {
+      const nextIdx = Number(setFilter.value) + 1;
+      setFilter.value = String(nextIdx);
+      buildActiveDeck();
+    });
+
+    restartDeckBtn.addEventListener("click", () => {
+      buildActiveDeck();
+    });
+
+    // フィルター類
+    themeFilter.addEventListener("change", () => applyFilters(false));
+    priorityFilter.addEventListener("change", () => applyFilters(false));
+    setFilter.addEventListener("change", () => buildActiveDeck());
+
+    shuffleBtn.addEventListener("click", () => {
+      isShuffle = !isShuffle;
+      shuffleBtn.classList.toggle("active", isShuffle);
+      buildActiveDeck();
+    });
+
+    clearFilterBtn.addEventListener("click", () => {
+      themeFilter.value = "all";
+      priorityFilter.value = "all";
+      setFilter.value = "all";
+      applyFilters(false);
+    });
+
+    // モード切替
+    modeCardBtn.addEventListener("click", () => {
+      currentMode = "card";
+      modeCardBtn.classList.add("active");
+      modeListBtn.classList.remove("active");
+      render();
+    });
+
+    modeListBtn.addEventListener("click", () => {
+      currentMode = "list";
+      modeListBtn.classList.add("active");
+      modeCardBtn.classList.remove("active");
+      render();
+    });
+
+    searchInput.addEventListener("input", () => {
+      if (currentMode === "list") renderListView();
+    });
+
+    // ヘッダーツール（赤シート・文字サイズ・ダークモード・リセット）
+    redSheetBtn.addEventListener("click", () => {
+      isRedSheet = !isRedSheet;
+      saveAppearance();
+      applyAppearance();
+    });
+
+    fontBtn.addEventListener("click", () => {
+      const nextIdx = (FONT_SIZES.indexOf(currentFont) + 1) % FONT_SIZES.length;
+      currentFont = FONT_SIZES[nextIdx];
+      saveAppearance();
+      applyAppearance();
+    });
+
+    themeBtn.addEventListener("click", () => {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      saveAppearance();
+      applyAppearance();
+    });
+
+    openResetModal.addEventListener("click", () => resetModal.classList.add("show"));
+    cancelResetBtn.addEventListener("click", () => resetModal.classList.remove("show"));
+    resetModal.addEventListener("click", (e) => {
+      if (e.target === resetModal) resetModal.classList.remove("show");
+    });
+    confirmResetBtn.addEventListener("click", () => {
+      learnedSet.clear();
+      stillSet.clear();
+      saveProgress();
+      resetModal.classList.remove("show");
+      applyFilters(true);
+    });
+
+    /* ===== PCキーボードショートカット ===== */
+    document.addEventListener("keydown", (e) => {
+      if (resetModal.classList.contains("show")) return;
+      if (document.activeElement && ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+
+      const key = e.key.toLowerCase();
+      if (key === "r") {
+        e.preventDefault();
+        isRedSheet = !isRedSheet;
+        saveAppearance();
+        applyAppearance();
+        return;
+      }
+
+      if (currentMode !== "card") return;
+
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        if (currentIndex < activeDeck.length) flashcard.classList.toggle("is-flipped");
+      } else if (e.key === "ArrowRight" || key === "d") {
+        e.preventDefault();
+        gradeCard("learned");
+      } else if (e.key === "ArrowLeft" || key === "a") {
+        e.preventDefault();
+        gradeCard("still");
+      } else if (key === "z" || e.key === "Backspace") {
+        e.preventDefault();
+        undoLast();
+      }
+    });
+
+    /* ===== 初期化 ===== */
+    loadSettingsAndProgress();
+    applyFilters(false);
+  </script>
+</body>
+</html>
